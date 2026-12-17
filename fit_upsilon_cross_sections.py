@@ -13,8 +13,10 @@ Model (natural units, MeV), q(s) = sqrt(1 - s_thr/s):
   A_c(s) = c * exp(i phi_c) * (s0/s) * q(s)^3      (non-resonant, s0 = 1e4 MeV^2)
   sigma(s) = |sum_k A_k + A_c|^2 * 3.89379e11 nb per MeV^-2
 where g_k = sqrt(Gamma_ee,k * Gamma_f,k) in MeV is the resonance coupling and
-q0_k = q(M_k^2). The q^(3/2) threshold factor encodes the P-wave phase space.
-The energy-dependent width Gamma_k(s) = Gamma_k * (M_k/sqrt(s)) * (q(s)/q0_k)^3
+q0_k = q(M_k^2). The (q/q0)^(3/2) numerator factor encodes the energy dependence
+of Gamma_f,k(s) (sigma ~ Gamma_ee * Gamma_f(s) / |D|^2); the running width enters
+only through the denominator. The energy-dependent width
+Gamma_k(s) = Gamma_k * (M_k/sqrt(s)) * (q(s)/q0_k)^3
 is used above threshold when --running-width is set (default), otherwise Gamma_k is constant.
 
 Treatment of uncertainties:
@@ -96,7 +98,7 @@ def build_model(s_thr=S_THRESHOLD, running=True, resolution=0.0):
         res = np.empty((len(s), N_STATES), dtype=complex)
         for k in range(N_STATES):
             q0 = np.sqrt(max(1.0 - s_thr / masses[k] ** 2, 0.0))
-            thr_factor = (q / q0) ** 3 if q0 > 0.0 else np.ones_like(q)
+            thr_factor = (q / q0) ** 1.5 if q0 > 0.0 else np.ones_like(q)
             res[:, k] = np.sqrt(12.0 * np.pi) * gs[k] * thr_factor * np.exp(1j * phases[k]) / denom[:, k]
         cont = par[IDX_C] * np.exp(1j * par[IDX_PHIC]) * S0_CONTINUUM / s_col * (q ** 3)[:, None]
         return np.concatenate([res, cont], axis=1)
