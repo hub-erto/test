@@ -167,18 +167,19 @@ def initial_parameters(fix_masses, fix_widths, continuum=True):
     return par, lo, hi, fixed
 
 
-def load_data(path):
+def load_data(path, input_unit="nb"):
     data = np.genfromtxt(path, delimiter=",", names=True)
     required = ("sqrt_s", "sigma", "stat", "corr", "uncorr")
     for col in required:
         if col not in data.dtype.names:
             raise SystemExit(f"input CSV is missing column '{col}'; required columns: {required}")
+    scale = {"nb": 1.0, "pb": 1.0e-3}[input_unit]
     return (
         np.atleast_1d(data["sqrt_s"]).astype(float),
-        np.atleast_1d(data["sigma"]).astype(float),
-        np.atleast_1d(data["stat"]).astype(float),
-        np.atleast_1d(data["corr"]).astype(float),
-        np.atleast_1d(data["uncorr"]).astype(float),
+        np.atleast_1d(data["sigma"]).astype(float) * scale,
+        np.atleast_1d(data["stat"]).astype(float) * scale,
+        np.atleast_1d(data["corr"]).astype(float) * scale,
+        np.atleast_1d(data["uncorr"]).astype(float) * scale,
     )
 
 
@@ -368,11 +369,11 @@ def report(result, prof, pcov, chi2, ndf, fixed, outdir):
 
     lines.append("")
     lines.append("derived partial widths  Gamma_ee * B_f = g^2 / Gamma  (B_f = BF of the fitted final state):")
-    lines.append(f"  {'state':<24}{'Gamma_ee*BF [keV]':>18}{'1sigma interval [keV]':>30}")
+    lines.append(f"  {'state':<24}{'Gamma_ee*BF [eV]':>18}{'1sigma interval [eV]':>30}")
     for k, (name, _, _, _) in enumerate(STATES):
         g = x[IDX_G[k]]
         gam = x[IDX_WIDTH[k]]
-        prod = g * g / gam * 1e3
+        prod = g * g / gam * 1e6
         if fixed[IDX_G[k]]:
             lines.append(f"  {name:<24}{prod:>18.4f}{'(fixed coupling)':>30}")
             continue
@@ -380,8 +381,8 @@ def report(result, prof, pcov, chi2, ndf, fixed, outdir):
         if vhi is None and vlo is None:
             lines.append(f"  {name:<24}{prod:>18.4f}{'undetermined':>30}")
             continue
-        plo = (vlo * vlo / gam * 1e3) if vlo is not None else 0.0
-        phi_ = (vhi * vhi / gam * 1e3) if vhi is not None else float("nan")
+        plo = (vlo * vlo / gam * 1e6) if vlo is not None else 0.0
+        phi_ = (vhi * vhi / gam * 1e6) if vhi is not None else float("nan")
         lines.append(f"  {name:<24}{prod:>18.4f}{'[' + f'{plo:.4f}, {phi_:.4f}' + ']':>30}")
 
     labels = []
@@ -397,7 +398,8 @@ def report(result, prof, pcov, chi2, ndf, fixed, outdir):
     free = [i for i in range(13) if not fixed[i]]
     labels = [label_by_index[i] for i in free]
     lines.append("")
-    lines.append("correlation matrix (" + ", ".join(labels) + "):")
+    lines.append("correlation matrix (" + ", ".join(labels) + ") [pseudo-inverse of a near-singular")
+    lines.append("Hessian; treat as indicative -- the profile intervals above are authoritative]:")
     if pcov is not None and free:
         sub = pcov[np.ix_(free, free)]
         d = np.sqrt(np.clip(np.diag(sub), 0.0, None))
@@ -429,9 +431,9 @@ def save_curve_and_components(e, result, s_thr, running, resolution, outdir):
     return e_grid, fit_curve, comps
 
 
-def run_fit_on_data(csv_path, outdir, fix_masses, fix_widths, running, resolution, continuum=True):
+def run_fit_on_data(csv_path, outdir, fix_masses, fix_widths, running, resolution, continuum=True, input_unit="nb"):
     os.makedirs(outdir, exist_ok=True)
-    e, y, stat, corr, uncorr = load_data(csv_path)
+    e, y, stat, corr, uncorr = load_data(csv_path, input_unit)
     par0, lo, hi, fixed = initial_parameters(fix_masses, fix_widths, continuum)
     result, chi2, ndf, prof, pcov = fit(e, y, stat, corr, uncorr, par0, lo, hi, fixed,
                                         S_THRESHOLD, running, resolution)
@@ -486,6 +488,8 @@ def main():
     parser.add_argument("--no-running-width", action="store_true", help="use constant total widths")
     parser.add_argument("--no-continuum", action="store_true",
                         help="drop the non-resonant continuum amplitude (useful for few-point datasets)")
+    parser.add_argument("--input-unit", choices=["nb", "pb"], default="nb",
+                        help="unit of the input cross sections and errors (converted to nb internally)")
     parser.add_argument("--resolution", type=float, default=0.0,
                         help="Gaussian beam-energy spread sigma_sqrt(s) in MeV (0 disables convolution)")
     args = parser.parse_args()
@@ -495,10 +499,12 @@ def main():
         csv_path = os.path.join(args.outdir, "demo_data.csv")
         make_demo_dataset(csv_path)
         run_fit_on_data(csv_path, args.outdir, args.fix_masses, args.fix_widths,
-                        not args.no_running_width, args.resolution, not args.no_continuum)
+                        not args.no_running_width, args.resolution, not args.no_continuum,
+                        args.input_unit)
     elif args.data:
         run_fit_on_data(args.data, args.outdir, args.fix_masses, args.fix_widths,
-                        not args.no_running_width, args.resolution, not args.no_continuum)
+                        not args.no_running_width, args.resolution, not args.no_continuum,
+                        args.input_unit)
     else:
         parser.print_help()
 

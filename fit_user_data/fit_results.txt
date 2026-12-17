@@ -4,28 +4,29 @@ parameter                            value     +1sigma     -1sigma
 ------------------------------------------------------------------
 Upsilon(10580) [4S] M [MeV]      10579.400       fixed            
 Upsilon(10580) [4S] Gamma [MeV]        20.500       fixed            
-Upsilon(10580) [4S] g [MeV]     1.0213e-01   +0.004763   -0.004361   [g = sqrt(Gamma_ee * Gamma_f)]
+Upsilon(10580) [4S] g [MeV]     3.2295e-03  +0.0001506  -0.0001379   [g = sqrt(Gamma_ee * Gamma_f)]
 Upsilon(10753) M [MeV]           10752.700       fixed            
 Upsilon(10753) Gamma [MeV]          35.500       fixed            
-Upsilon(10753) g [MeV]          1.1270e-01    +0.04976    -atbound   [g = sqrt(Gamma_ee * Gamma_f)]
+Upsilon(10753) g [MeV]          3.5640e-03   +0.001574    -atbound   [g = sqrt(Gamma_ee * Gamma_f)]
 Upsilon(10860) [5S] M [MeV]      10885.200       fixed            
 Upsilon(10860) [5S] Gamma [MeV]        37.000       fixed            
-Upsilon(10860) [5S] g [MeV]     1.0120e-01    +0.06415    -0.07227   [g = sqrt(Gamma_ee * Gamma_f)]
+Upsilon(10860) [5S] g [MeV]     3.2004e-03   +0.002029   -0.002285   [g = sqrt(Gamma_ee * Gamma_f)]
 phi(10753) [rad]                    -3.125        +inf    -0.01625
 phi(10860) [rad]                     1.691undetermined            
 continuum c                     1.0000e-09       fixed            
 continuum phi_c [rad]                0.000       fixed            
 
 derived partial widths  Gamma_ee * B_f = g^2 / Gamma  (B_f = BF of the fitted final state):
-  state                    Gamma_ee*BF [keV]         1sigma interval [keV]
+  state                     Gamma_ee*BF [eV]          1sigma interval [eV]
   Upsilon(10580) [4S]                 0.5088              [0.4663, 0.5573]
   Upsilon(10753)                      0.3578              [0.0000, 0.7435]
   Upsilon(10860) [5S]                 0.2768              [0.0226, 0.7390]
 
-correlation matrix (g1, g2, g3, phi2, phi3):
+correlation matrix (g1, g2, g3, phi2, phi3) [pseudo-inverse of a near-singular
+Hessian; treat as indicative -- the profile intervals above are authoritative]:
                g1       g2       g3     phi2     phi3
-g1          1.000   -0.858   -0.899   -0.901   -0.999
-g2         -0.858    1.000    0.826    0.756    0.861
-g3         -0.899    0.826    1.000    0.624    0.911
-phi2       -0.901    0.756    0.624    1.000    0.889
-phi3       -0.999    0.861    0.911    0.889    1.000
+g1          1.000    0.926    0.049    0.823    0.997
+g2          0.926    1.000   -0.323    0.973    0.898
+g3          0.049   -0.323    1.000   -0.526    0.121
+phi2        0.823    0.973   -0.526    1.000    0.781
+phi3        0.997    0.898    0.121    0.781    1.000
