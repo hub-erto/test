@@ -4,28 +4,28 @@ parameter                            value     +1sigma     -1sigma
 ------------------------------------------------------------------
 Upsilon(10580) [4S] M [MeV]      10579.400       fixed            
 Upsilon(10580) [4S] Gamma [MeV]        20.500       fixed            
-Upsilon(10580) [4S] g [MeV]     1.0213e-01   +0.004763   -0.004883   [g = sqrt(Gamma_ee * Gamma_f)]
+Upsilon(10580) [4S] g [MeV]     1.0213e-01   +0.004763   -0.004361   [g = sqrt(Gamma_ee * Gamma_f)]
 Upsilon(10753) M [MeV]           10752.700       fixed            
 Upsilon(10753) Gamma [MeV]          35.500       fixed            
 Upsilon(10753) g [MeV]          1.1270e-01    +0.04976    -atbound   [g = sqrt(Gamma_ee * Gamma_f)]
 Upsilon(10860) [5S] M [MeV]      10885.200       fixed            
 Upsilon(10860) [5S] Gamma [MeV]        37.000       fixed            
-Upsilon(10860) [5S] g [MeV]     1.0120e-01    +0.07462    -0.07227   [g = sqrt(Gamma_ee * Gamma_f)]
-phi(10753) [rad]                    -3.125undetermined            
+Upsilon(10860) [5S] g [MeV]     1.0120e-01    +0.06415    -0.07227   [g = sqrt(Gamma_ee * Gamma_f)]
+phi(10753) [rad]                    -3.125        +inf    -0.01625
 phi(10860) [rad]                     1.691undetermined            
 continuum c                     1.0000e-09       fixed            
 continuum phi_c [rad]                0.000       fixed            
 
 derived partial widths  Gamma_ee * B_f = g^2 / Gamma  (B_f = BF of the fitted final state):
   state                    Gamma_ee*BF [keV]         1sigma interval [keV]
-  Upsilon(10580) [4S]                 0.5088              [0.4613, 0.5573]
+  Upsilon(10580) [4S]                 0.5088              [0.4663, 0.5573]
   Upsilon(10753)                      0.3578              [0.0000, 0.7435]
-  Upsilon(10860) [5S]                 0.2768              [0.0226, 0.8355]
+  Upsilon(10860) [5S]                 0.2768              [0.0226, 0.7390]
 
 correlation matrix (g1, g2, g3, phi2, phi3):
                g1       g2       g3     phi2     phi3
-g1          1.000   -0.921   -0.986   -0.990   -1.000
-g2         -0.921    1.000    0.892    0.943    0.922
-g3         -0.986    0.892    1.000    0.956    0.986
-phi2       -0.990    0.943    0.956    1.000    0.991
-phi3       -1.000    0.922    0.986    0.991    1.000
+g1          1.000   -0.858   -0.899   -0.901   -0.999
+g2         -0.858    1.000    0.826    0.756    0.861
+g3         -0.899    0.826    1.000    0.624    0.911
+phi2       -0.901    0.756    0.624    1.000    0.889
+phi3       -0.999    0.861    0.911    0.889    1.000

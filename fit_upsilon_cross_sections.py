@@ -142,8 +142,8 @@ def initial_parameters(fix_masses, fix_widths, continuum=True):
         hi[IDX_G[k]] = 1.0
     par[IDX_PHI2] = 0.0
     par[IDX_PHI3] = 0.0
-    lo[IDX_PHI2] = lo[IDX_PHI3] = -2.0 * np.pi
-    hi[IDX_PHI2] = hi[IDX_PHI3] = 2.0 * np.pi
+    lo[IDX_PHI2] = lo[IDX_PHI3] = -np.pi + 1e-9
+    hi[IDX_PHI2] = hi[IDX_PHI3] = np.pi - 1e-9
     par[IDX_C] = 1.0e-3
     lo[IDX_C] = 0.0
     hi[IDX_C] = 0.5
