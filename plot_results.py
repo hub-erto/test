@@ -31,7 +31,7 @@ def main():
     ax.errorbar(xpos, prods, yerr=[err_lo, err_hi], fmt="o", color="tab:blue",
                 capsize=6, markersize=9, elinewidth=2, capthick=2)
     for xp, p, eh, el in zip(xpos, prods, err_hi, err_lo):
-        ax.annotate(f"{p:.3f} eV\n+{eh:.3f} / -{el:.3f}", (xp, p),
+        ax.annotate(f"{p:.3g} eV\n+{eh:.2g} / -{el:.2g}", (xp, p),
                     textcoords="offset points", xytext=(18, 12), fontsize=10)
     ax.set_xticks(xpos)
     ax.set_xticklabels([n for n in names], fontsize=11)
