@@ -450,10 +450,12 @@ def run_fit_on_data(csv_path, outdir, fix_masses, fix_widths, running, resolutio
         ax.plot(e_grid, fit_curve, "r-", label="coherent 3-BW fit")
         comp_labels = ["Upsilon(10580) (incoh.)", "Upsilon(10753) (incoh.)",
                        "Upsilon(10860) (incoh.)", "continuum (incoh.)"]
-        for comp, lab, col in zip(comps, comp_labels, ["tab:blue", "tab:orange", "tab:green", "tab:gray"]):
+        comp_colors = ["tab:blue", "tab:orange", "tab:green", "tab:gray"]
+        shown = comps if continuum else comps[:3]
+        for comp, lab, col in zip(shown, comp_labels[:len(shown)], comp_colors[:len(shown)]):
             ax.plot(e_grid, comp, "--", color=col, alpha=0.7, label=lab)
         ax.set_ylabel(r"$\sigma$ [nb]")
-        ax.set_yscale("log")
+        ax.set_ylim(bottom=0.0)
         ax.legend(fontsize=8)
         ax.set_title(r"e$^+$e$^-$ cross section: coherent sum of three Breit-Wigner amplitudes")
         total = np.sqrt(stat ** 2 + uncorr ** 2 + corr ** 2)
